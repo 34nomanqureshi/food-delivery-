@@ -1,0 +1,29 @@
+# Environment files & secrets
+.env
+.env.*
+!.env.example
+*.sqlite3
+*.db
+
+# Python / Django
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Node / Vite / Playwright
+node_modules/
+dist/
+dist-ssr/
+test-results/
+playwright-report/
+blob-report/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

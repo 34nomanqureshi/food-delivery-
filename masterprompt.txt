@@ -1,0 +1,653 @@
+# MASTER PROJECT PROMPT: COMPLETE FOOD DELIVERY PLATFORM
+
+Act as a Senior Software Architect, Full-Stack Developer, Database Architect, UI/UX Architect, and Technical Project Manager.
+
+I want to develop a complete, production-ready Food Delivery Website similar to Swiggy and Zomato.
+
+IMPORTANT: First analyze and design the complete project architecture, application flow, modules, database schema, relationships, API structure, and development roadmap.
+
+Do not start coding immediately. First prepare the complete technical blueprint.
+
+---
+
+# 1. PROJECT TECHNOLOGY STACK
+
+Use the following technologies strictly:
+
+## Frontend
+- React.js
+- Vite
+- JavaScript
+- Tailwind CSS
+- React Router DOM
+- Axios
+- Context API or Redux Toolkit
+- React Hook Form
+- Recharts for dashboards
+
+## Backend
+- Python
+- Django
+- Django REST Framework
+- Django ORM
+- JWT Authentication
+- Django Channels for real-time features
+- WebSocket for live order updates
+
+## Database
+- MySQL 8+
+- Proper relational database design
+- Foreign keys
+- Primary keys
+- Unique constraints
+- Indexing
+- Transactions
+
+## Additional Integrations
+- Razorpay for online payments
+- Google Maps API for location and delivery tracking
+- Cloudinary for food and restaurant images
+- Email notifications
+- OTP verification
+- WebSocket for real-time notifications
+
+---
+
+# 2. PROJECT OBJECTIVE
+
+Build a complete multi-vendor food delivery platform with four independent user panels:
+
+1. Customer Panel
+2. Restaurant Panel
+3. Delivery Partner Panel
+4. Admin Panel
+
+All four panels must communicate through a centralized backend and a shared MySQL database.
+
+Every user must have role-based access.
+
+A customer must never access restaurant, delivery partner, or admin functionality without proper authorization.
+
+---
+
+# 3. CUSTOMER PANEL
+
+Design the complete customer module with these features:
+
+### Authentication
+- Customer registration
+- Login and logout
+- Email verification
+- Mobile OTP verification
+- Forgot password
+- Reset password
+- JWT authentication
+
+### Homepage
+- Location selection
+- Search restaurants
+- Search food items
+- Featured restaurants
+- Popular dishes
+- Top-rated restaurants
+- Offers and discounts
+- Food categories
+
+### Restaurant Discovery
+- Restaurant listing
+- Restaurant details
+- Restaurant ratings
+- Restaurant opening hours
+- Restaurant delivery charges
+- Estimated delivery time
+- Food menu
+
+### Food Ordering
+- Food item details
+- Add to cart
+- Update quantity
+- Remove cart items
+- Apply coupon
+- Calculate subtotal
+- Calculate tax
+- Calculate delivery fee
+- Calculate final total
+- Checkout
+
+### Address Management
+- Add address
+- Edit address
+- Delete address
+- Set default address
+- Home, office, and other address types
+
+### Payment
+- Cash on Delivery
+- Razorpay online payment
+- Payment status
+- Payment transaction history
+
+### Order Management
+- Place order
+- View order history
+- View order details
+- Cancel order according to cancellation policy
+- Track order status
+- Track delivery partner
+- Reorder previous orders
+
+### Reviews
+- Restaurant reviews
+- Food reviews
+- Star ratings
+- Written feedback
+
+### Profile
+- Update personal details
+- Change password
+- Manage addresses
+- View wallet and transactions if wallet functionality is implemented
+- Notifications
+
+---
+
+# 4. RESTAURANT PANEL
+
+Restaurant owners must have a separate dashboard.
+
+### Authentication
+- Restaurant registration
+- Restaurant login
+- Restaurant verification
+- Forgot password
+
+### Dashboard
+- Total orders
+- Today's orders
+- Total revenue
+- Pending orders
+- Completed orders
+- Cancelled orders
+- Sales analytics
+
+### Restaurant Profile
+- Restaurant name
+- Restaurant logo
+- Cover image
+- Description
+- Contact details
+- Restaurant address
+- Location coordinates
+- Opening and closing hours
+- Food categories
+- Cuisine types
+
+### Food Management
+- Add food item
+- Edit food item
+- Delete food item
+- Upload food images
+- Set food price
+- Set discounted price
+- Set food description
+- Manage availability
+- Vegetarian/non-vegetarian classification
+- Manage food categories
+
+### Order Management
+- Receive new orders
+- Accept orders
+- Reject orders with reasons
+- Update preparation status
+- Mark order as ready for pickup
+- View order details
+- View order history
+
+### Restaurant Earnings
+- Total sales
+- Platform commission
+- Net earnings
+- Payment reports
+- Settlement history
+
+---
+
+# 5. DELIVERY PARTNER PANEL
+
+Create a separate delivery partner dashboard.
+
+### Authentication
+- Delivery partner registration
+- Login
+- Document upload
+- Admin verification
+- Profile management
+
+### Delivery Dashboard
+- Total deliveries
+- Today's deliveries
+- Completed deliveries
+- Pending deliveries
+- Total earnings
+
+### Availability
+- Online/offline toggle
+- Current location
+- Availability status
+
+### Delivery Management
+- Receive delivery assignment
+- Accept or reject delivery assignment
+- View restaurant pickup location
+- View customer delivery location
+- View customer contact information according to privacy rules
+- Navigate using Google Maps
+- Confirm restaurant pickup
+- Mark order as out for delivery
+- Confirm successful delivery using OTP
+- Update delivery status
+
+### Earnings
+- Delivery earnings
+- Incentives
+- Completed delivery history
+- Payment history
+
+---
+
+# 6. ADMIN PANEL
+
+Create a centralized super-admin dashboard.
+
+### Admin Authentication
+- Secure admin login
+- Role-based permissions
+- Admin profile
+- Password management
+
+### Dashboard Analytics
+- Total customers
+- Total restaurants
+- Total delivery partners
+- Total orders
+- Total revenue
+- Total platform commission
+- Pending orders
+- Cancelled orders
+- Monthly revenue chart
+- Daily order chart
+
+### Customer Management
+- View customers
+- Search customers
+- View customer details
+- Activate/deactivate customers
+- View customer order history
+
+### Restaurant Management
+- View restaurants
+- Approve/reject restaurant registration
+- Verify restaurant documents
+- Activate/deactivate restaurants
+- Manage restaurant commission
+- View restaurant sales
+
+### Delivery Partner Management
+- View delivery partners
+- Approve/reject applications
+- Verify documents
+- Activate/deactivate accounts
+- View delivery history
+- View earnings
+
+### Order Management
+- View all orders
+- Search orders
+- Filter orders
+- View order details
+- Monitor order status
+- Handle cancellations
+- Handle complaints and disputes
+
+### Financial Management
+- Total platform revenue
+- Restaurant commission
+- Delivery charges
+- Payment reports
+- Refund management
+- Restaurant settlements
+- Delivery partner settlements
+
+### Other Management
+- Coupon management
+- Offers management
+- Food categories
+- Cuisine categories
+- Banners
+- Customer support
+- Reviews and ratings
+- System settings
+
+---
+
+# 7. COMPLETE ORDER FLOW
+
+Design the complete order lifecycle.
+
+Expected flow:
+
+1. Customer registers and logs in.
+2. Customer selects delivery address.
+3. Customer browses restaurants.
+4. Customer selects a restaurant.
+5. Customer selects food items.
+6. Customer adds items to cart.
+7. Customer proceeds to checkout.
+8. Backend validates prices, availability, and cart items.
+9. Customer selects payment method.
+10. Backend creates the order.
+11. Restaurant receives a real-time notification.
+12. Restaurant accepts or rejects the order.
+13. Restaurant prepares the food.
+14. Restaurant marks the order ready for pickup.
+15. Delivery partner receives an assignment.
+16. Delivery partner accepts the assignment.
+17. Delivery partner picks up the food.
+18. Delivery partner delivers the food.
+19. Customer confirms delivery using OTP.
+20. Order is marked completed.
+21. Payment and settlement records are updated.
+22. Customer can submit a review.
+
+Design proper status transitions and handle order rejection, cancellation, payment failure, delivery reassignment, and refunds.
+
+---
+
+# 8. DATABASE ARCHITECTURE – MYSQL
+
+Design a normalized relational database.
+
+Identify all tables, columns, data types, primary keys, foreign keys, indexes, unique constraints, and relationships.
+
+At minimum, evaluate and design these tables:
+
+### User Management
+- users
+- user_roles
+- customer_profiles
+- restaurant_profiles
+- delivery_partner_profiles
+- admin_profiles
+
+### Customer Management
+- customer_addresses
+- customer_sessions
+- customer_notifications
+
+### Restaurant Management
+- restaurants
+- restaurant_documents
+- restaurant_timings
+- cuisines
+- restaurant_cuisines
+
+### Food Management
+- food_categories
+- food_items
+- food_images
+- food_item_variants
+- food_addons
+
+### Cart Management
+- carts
+- cart_items
+
+### Order Management
+- orders
+- order_items
+- order_status_history
+- order_cancellations
+
+### Delivery Management
+- delivery_assignments
+- delivery_locations
+- delivery_status_history
+- delivery_otp_verifications
+
+### Payment Management
+- payments
+- payment_transactions
+- refunds
+- restaurant_settlements
+- delivery_settlements
+- commission_records
+
+### Marketing
+- coupons
+- coupon_redemptions
+- offers
+- banners
+
+### Reviews
+- restaurant_reviews
+- food_reviews
+- delivery_reviews
+
+### Support
+- support_tickets
+- support_messages
+
+You may add more tables if required.
+
+Important database rules:
+
+- Use appropriate data types.
+- Use DECIMAL for monetary values.
+- Use DATETIME for timestamps.
+- Use foreign keys for relational integrity.
+- Add indexes for frequently searched fields.
+- Use soft deletion where appropriate.
+- Avoid duplicate customer and restaurant information.
+- Use proper one-to-many and many-to-many relationships.
+- Store historical order item prices so old orders do not change when food prices are updated.
+- Preserve payment transaction records.
+- Use database transactions for order placement and payment processing.
+- Prevent duplicate orders caused by repeated payment callbacks.
+- Define unique constraints and idempotency mechanisms where needed.
+
+Provide an ER diagram using Mermaid ER diagram syntax.
+
+---
+
+# 9. BACKEND API ARCHITECTURE
+
+Design RESTful APIs with proper endpoint naming.
+
+Separate APIs into these modules:
+
+- Authentication APIs
+- Customer APIs
+- Restaurant APIs
+- Food APIs
+- Cart APIs
+- Order APIs
+- Delivery APIs
+- Payment APIs
+- Admin APIs
+- Review APIs
+- Coupon APIs
+- Notification APIs
+- Analytics APIs
+
+For each API define:
+
+- HTTP method
+- Endpoint URL
+- Purpose
+- Required role
+- Request body
+- Response structure
+- Validation rules
+- Error responses
+
+Use versioned endpoints such as:
+
+/api/v1/auth/
+/api/v1/customers/
+/api/v1/restaurants/
+/api/v1/foods/
+/api/v1/orders/
+/api/v1/delivery/
+/api/v1/admin/
+
+---
+
+# 10. FRONTEND ARCHITECTURE
+
+Design a modular React application.
+
+Suggested structure:
+
+frontend/
+    src/
+        assets/
+        components/
+        layouts/
+        pages/
+            customer/
+            restaurant/
+            delivery/
+            admin/
+        routes/
+        services/
+        context/
+        hooks/
+        utils/
+        validations/
+        styles/
+        App.jsx
+        main.jsx
+
+Separate dashboards and layouts for all four roles.
+
+Define:
+
+- Public routes
+- Protected routes
+- Role-based routes
+- Authentication handling
+- API service layer
+- Global state management
+- Form validation
+- Error handling
+- Loading states
+- Reusable components
+
+Ensure responsive design for desktop, tablet, and mobile.
+
+---
+
+# 11. SECURITY ARCHITECTURE
+
+Implement:
+
+- Password hashing
+- JWT access and refresh tokens
+- Role-based access control
+- Backend permission validation
+- Input validation
+- SQL injection protection through ORM
+- CORS configuration
+- CSRF protection where applicable
+- Secure file uploads
+- Payment webhook signature verification
+- Rate limiting
+- Sensitive information protection
+- Audit logging
+- Environment variable management
+
+Never expose secret keys or database credentials in frontend code.
+
+---
+
+# 12. REAL-TIME FUNCTIONALITY
+
+Plan real-time communication using Django Channels and WebSockets.
+
+Required features:
+
+- New order notifications for restaurants
+- Order status notifications for customers
+- Delivery assignment notifications
+- Delivery partner location updates
+- Admin order monitoring
+
+Define WebSocket connection flow, authentication, event names, and message payloads.
+
+---
+
+# 13. DEVELOPMENT PHASES
+
+Divide development into the following phases:
+
+Phase 1: Project architecture and planning.
+
+Phase 2: Database design and ER diagram.
+
+Phase 3: Django backend setup and authentication.
+
+Phase 4: Customer frontend and backend.
+
+Phase 5: Restaurant frontend and backend.
+
+Phase 6: Delivery partner frontend and backend.
+
+Phase 7: Admin frontend and backend.
+
+Phase 8: Cart and complete order workflow.
+
+Phase 9: Payment gateway integration.
+
+Phase 10: Real-time notifications and delivery tracking.
+
+Phase 11: Testing, security, and bug fixing.
+
+Phase 12: Deployment and production configuration.
+
+---
+
+# 14. REQUIRED OUTPUT FROM THIS FIRST TASK
+
+Before writing application code, generate these documents:
+
+1. Complete Software Requirement Specification (SRS).
+2. High-level system architecture.
+3. Detailed module architecture.
+4. Four-panel user journey diagrams.
+5. Complete order lifecycle diagram.
+6. MySQL database schema.
+7. Mermaid ER diagram.
+8. Database relationship explanation.
+9. Backend API endpoint documentation.
+10. React frontend folder structure.
+11. Django backend folder structure.
+12. Role and permission matrix.
+13. WebSocket event architecture.
+14. Security architecture.
+15. Development roadmap with task dependencies.
+
+For each module, clearly explain the responsibilities and interactions.
+
+IMPORTANT FINAL INSTRUCTIONS:
+
+- Do not start coding in this phase.
+- Do not skip database relationships.
+- Do not create disconnected modules.
+- All four panels must work through one centralized backend.
+- Use a single source of truth for order and payment status.
+- Ensure the architecture supports future scalability.
+- Design the system for real-world food delivery operations.
+- Save the architecture and planning documents in a clearly organized project documentation folder.
+- Wait for my approval of the architecture before proceeding to implementation.
+
+Start by analyzing the requirements and producing the complete technical architecture and planning documentation.

@@ -24,3 +24,7 @@ class SystemSettingsSerializer(serializers.ModelSerializer):
     class Meta:
         model = SystemSettings
         fields = ['id', 'default_commission_pct', 'base_delivery_fee', 'gst_pct', 'maintenance_mode']
+
+
+class ChatbotRequestSerializer(serializers.Serializer):
+    message = serializers.CharField(max_length=1000, allow_blank=True)

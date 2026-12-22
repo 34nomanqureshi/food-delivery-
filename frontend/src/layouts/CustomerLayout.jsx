@@ -16,6 +16,7 @@ import {
 } from 'lucide-react';
 import Sidebar from '../components/common/Sidebar';
 import Navbar from '../components/common/Navbar';
+import SupportChatbot from '../components/customer/SupportChatbot';
 import { useAuth } from '../hooks/useAuth';
 import { fetchNotifications, markAllNotificationsRead } from '../redux/slices/notificationSlice';
 
@@ -77,6 +78,7 @@ export default function CustomerLayout() {
           <Outlet />
         </main>
       </div>
+      <SupportChatbot />
     </div>
   );
 }
